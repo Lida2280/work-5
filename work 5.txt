@@ -1,0 +1,62 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    setlocale(LC_ALL, "Russian");
+    int number;
+    7
+
+        ; cout << "=== КАЛЬКУЛЯТОР ===" << endl;
+    cout << "Доступные операции:" << endl;
+    cout << "+ - сложение" << endl;
+    cout << "- - вычитание" << endl;
+    cout << "* - умножение" << endl;
+    cout << "/ - деление" << endl;
+    cout << "% - деление по модулю (остаток от деления)" << endl;
+    cout << "====================" << endl;
+
+    char operation;
+    double num1, num2;
+
+    cout << "Выберите операцию (+, -, *, /, %): ";
+    cin >> operation;
+    cout << "Введите первое число: ";
+    cin >> num1;
+    cout << "Введите второе число: ";
+    cin >> num2;
+
+    switch (operation) {
+    case '+':
+        cout << "[ + ] Результат: " << num1 << " + " << num2 << " = " << num1 + num2 << endl;
+        break;
+    case '-':
+        cout << "[ - ] Результат: " << num1 << " - " << num2 << " = " << num1 - num2 << endl;
+        break;
+    case '*':
+        cout << "[ * ] Результат: " << num1 << " * " << num2 << " = " << num1 * num2 << endl;
+        break;
+    case '/':
+        if (num2 != 0) {
+            cout << "[ / ] Результат: " << num1 << " / " << num2 << " = " << num1 / num2 << endl;
+        }
+        else {
+            cout << "ОШИБКА: Деление на ноль запрещено!" << endl;
+        }
+        break;
+    case '%':
+        if (num2 != 0) {
+            int intNum1 = static_cast<int>(num1);
+            int intNum2 = static_cast<int>(num2);
+            cout << "[ % ] Результат: " << intNum1 << " % " << intNum2 << " = " << intNum1 % intNum2 << endl;
+        }
+        else {
+            cout << "ОШИБКА: Деление на ноль запрещено!" << endl;
+        }
+        break;
+    default:
+        cout << "ОШИБКА: Неизвестная операция!" << endl;
+        break;
+    }
+
+    return 0;
+}
